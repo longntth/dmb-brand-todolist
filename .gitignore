@@ -1,0 +1,11 @@
+# Dữ liệu và hình ảnh do trang tạo ra trên hosting: không đưa lên GitHub
+data/*
+!data/.htaccess
+!data/index.html
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# File rác của hệ điều hành
+.DS_Store
+Thumbs.db

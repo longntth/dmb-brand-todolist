@@ -1,0 +1,35 @@
+# Cấu hình cho hosting Apache / LiteSpeed (cPanel, DirectAdmin…). Hosting khác sẽ bỏ qua file này.
+Options -Indexes
+DirectoryIndex index.html
+
+# Không cho xem các file ẩn (.git, .env…) và file hướng dẫn nội bộ
+<FilesMatch "^\.|\.(md|py|sh|bak)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Tăng giới hạn upload hình (nếu hosting cho phép đổi trong .htaccess)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 12M
+  php_value post_max_size 48M
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 12M
+  php_value post_max_size 48M
+</IfModule>
+<IfModule mod_php8.c>
+  php_value upload_max_filesize 12M
+  php_value post_max_size 48M
+</IfModule>
+
+# Trang và cấu hình luôn lấy bản mới nhất; hình ảnh cho phép lưu đệm
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
